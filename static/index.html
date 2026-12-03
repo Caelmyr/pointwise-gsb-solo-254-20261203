@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>ElementRaster · EDS workbench</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/static/raster.css">
+  <script src="/static/raster.js" defer></script>
+</head>
+<body>
+<header class="header">
+  <div class="brand"><strong>ElementRaster</strong><small>Electron-excited spectrum imaging</small></div>
+  <section class="top-tools" aria-label="Acquisition loading">
+    <label>Teaching acquisition <select id="sample"></select></label>
+    <button id="open-sample" class="primary">Open fixture</button>
+    <form id="upload"><label>Native spectrum ZIP <input id="capture-file" type="file" accept=".zip" required></label>
+    <button id="import-native">Import scan</button></form>
+    <button id="exchange-open">Evidence exchange</button>
+  </section>
+</header>
+<main class="main">
+  <aside class="library">
+    <h2>Source scans</h2><div id="captures" class="stack"></div>
+    <h2>Saved findings <span id="saved-count"></span></h2><div id="saved" class="stack"></div>
+  </aside>
+  <section class="center" aria-label="Original image and spectrum">
+    <div class="head">
+      <div><p id="provenance"></p><h1 id="capture-title">Open an EDS spectrum image</h1><p id="capture-note"></p></div>
+      <div class="downloads"><a id="original-download" hidden>Original ZIP</a>
+      <a id="telemetry-download" hidden>Telemetry CSV</a><a id="spectrum-download" hidden>Selected spectrum CSV</a>
+      <a id="window-download" hidden>Native window ZIP</a></div>
+    </div>
+    <div class="display">
+      <section class="image-panel" aria-label="Element map">
+        <div class="tools">
+          <button id="show-original" aria-pressed="true">Original</button>
+          <button id="show-support" aria-pressed="false" disabled>Support</button>
+          <button id="show-result" aria-pressed="false" disabled>Result</button>
+        </div>
+        <label id="result-layer-select" hidden>Result layer <select id="layer"></select></label>
+        <div class="plate"><div id="image-placement"><img id="scan-image" src="/preview.png" alt="Detector map">
+          <span id="marker" hidden></span></div></div>
+        <div class="legend" id="legend" hidden><span id="legend-low"></span>
+          <span id="legend-gradient"></span><span id="legend-high"></span></div>
+      </section>
+      <section class="chart-panel" aria-label="Native energy spectrum">
+        <h2 id="spectrum-heading">Original spectrum</h2>
+        <p id="point-readout">Select a native measured cell to inspect its energy spectrum.</p>
+        <canvas id="spectrum" width="640" height="300" role="img" aria-label="Native spectrum counts versus energy"></canvas>
+        <p id="spectrum-legend">Original channel centres and counts</p>
+      </section>
+    </div>
+    <div id="status" role="status" aria-live="polite"></div>
+    <section id="result-detail" class="detail-panel" hidden>
+      <h2>Measured evidence</h2><div id="key-facts"></div>
+      <details><summary>Complete measurement receipt</summary><pre id="complete-facts"></pre></details>
+    </section>
+  </section>
+  <aside class="settings">
+    <section class="block">
+      <h2>Acquisition view</h2>
+      <label>Recorded visit <select id="visit"></select></label>
+      <label>Source channel <select id="channel">
+        <option value="counts">Energy count projection</option><option value="dose">Measured dose</option>
+        <option value="live">Live time</option><option value="accepted">Accepted events</option><option value="height">Independent height</option>
+      </select></label>
+      <div class="interval" id="interval">
+        <label>First count bin <input id="low" type="number" min="0" value="0"></label>
+        <label>Last exclusive bin <input id="high" type="number" min="1" value="320"></label>
+      </div>
+    </section>
+    <section class="block">
+      <h2>Measure</h2>
+      <label>Operation <select id="operation"></select></label>
+      <p class="hint" id="operation-hint"></p>
+      <label id="return-selection" hidden>Independent acquisition <select id="return-capture"></select></label>
+      <label id="check-selection" hidden>Image check <select id="check-kind"></select></label>
+      <label id="element-selection" hidden>Referenced element <select id="element"><option value="">Operation default</option></select></label>
+      <details class="parameters"><summary>Measurement settings</summary>
+        <label>Parameters as JSON <textarea id="options" rows="5" spellcheck="false">{}</textarea></label>
+      </details>
+      <button id="run-measure" class="primary" disabled>Run measurement</button>
+    </section>
+    <section class="block" id="finding-wrap" hidden>
+      <h2>Current finding</h2>
+      <div class="metric"><strong id="metric-value"></strong> <span id="metric-unit"></span><p id="metric-label"></p></div>
+      <form id="save"><label>Finding name <input id="finding-name" required maxlength="95"></label>
+        <button id="save-finding" class="primary">Save finding</button></form>
+      <button id="reproduce">Reproduce from originals</button>
+      <div class="downloads"><a id="report-download">Report CSV</a><a id="values-download">Numerical ZIP</a>
+        <a id="profile-download" hidden>Result transect</a><a id="evidence-download" hidden>Evidence ZIP</a></div>
+      <p id="finding-status" role="status"></p>
+    </section>
+  </aside>
+</main>
+<dialog id="exchange">
+  <form method="dialog"><h2>Evidence exchange</h2><button>Close</button></form>
+  <label>Evidence ZIP <input id="evidence-file" type="file" accept=".zip"></label>
+  <button id="inspect-exchange">Verify archive</button>
+  <button id="restore-exchange" class="primary" disabled>Restore finding</button>
+  <p id="exchange-status" role="status"></p>
+</dialog>
+</body>
+</html>

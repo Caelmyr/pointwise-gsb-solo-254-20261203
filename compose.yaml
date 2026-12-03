@@ -1,0 +1,17 @@
+name: elementraster-257
+services:
+  workbench:
+    build: .
+    image: elementraster:257
+    network_mode: bridge
+    init: true
+    ports:
+      - "127.0.0.1:${ELEMENTRASTER_HOST_PORT:-20657}:8080"
+    environment:
+      ELEMENTRASTER_DATA: /data
+      OPENBLAS_NUM_THREADS: '1'
+    volumes:
+      - measurements:/data
+volumes:
+  measurements:
+    name: ${ELEMENTRASTER_VOLUME:-elementraster-257-data}
