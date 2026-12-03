@@ -1,0 +1,42 @@
+ * Serving Flask app 'web'
+ * Debug mode: off
+[31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:20657
+ * Running on http://10.231.240.128:20657
+[33mPress CTRL+C to quit[0m
+127.0.0.1 - - [03/Dec/2026 01:07:05] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [03/Dec/2026 01:07:55] "[35m[1mPOST /api/captures HTTP/1.1[0m" 201 -
+127.0.0.1 - - [03/Dec/2026 01:07:55] "[35m[1mPOST /api/captures HTTP/1.1[0m" 201 -
+127.0.0.1 - - [03/Dec/2026 01:07:55] "[35m[1mPOST /api/captures HTTP/1.1[0m" 201 -
+127.0.0.1 - - [03/Dec/2026 01:07:55] "[35m[1mPOST /api/captures HTTP/1.1[0m" 201 -
+127.0.0.1 - - [03/Dec/2026 01:07:55] "[35m[1mPOST /api/captures HTTP/1.1[0m" 201 -
+127.0.0.1 - - [03/Dec/2026 01:07:55] "[35m[1mPOST /api/captures HTTP/1.1[0m" 201 -
+127.0.0.1 - - [03/Dec/2026 01:07:55] "[35m[1mPOST /api/captures HTTP/1.1[0m" 201 -
+127.0.0.1 - - [03/Dec/2026 01:07:55] "[35m[1mPOST /api/captures HTTP/1.1[0m" 201 -
+127.0.0.1 - - [03/Dec/2026 01:07:55] "[35m[1mPOST /api/captures HTTP/1.1[0m" 201 -
+127.0.0.1 - - [03/Dec/2026 01:07:55] "[35m[1mPOST /api/captures HTTP/1.1[0m" 201 -
+127.0.0.1 - - [03/Dec/2026 01:07:55] "POST /api/measure HTTP/1.1" 200 -
+127.0.0.1 - - [03/Dec/2026 01:07:55] "POST /api/results/run-7e545c5f3b8c600e0010e0f1f0f3/save HTTP/1.1" 200 -
+127.0.0.1 - - [03/Dec/2026 01:07:55] "POST /api/measure HTTP/1.1" 200 -
+127.0.0.1 - - [03/Dec/2026 01:07:55] "POST /api/results/run-71cff82dcafe3173496c302eafd1/save HTTP/1.1" 200 -
+127.0.0.1 - - [03/Dec/2026 01:07:56] "POST /api/measure HTTP/1.1" 200 -
+127.0.0.1 - - [03/Dec/2026 01:07:56] "POST /api/results/run-06d54306c44bbd58ae747945c930/save HTTP/1.1" 200 -
+127.0.0.1 - - [03/Dec/2026 01:07:56] "POST /api/measure HTTP/1.1" 200 -
+127.0.0.1 - - [03/Dec/2026 01:07:56] "POST /api/results/run-2a2c02418adf63af354ac6eb54e1/save HTTP/1.1" 200 -
+127.0.0.1 - - [03/Dec/2026 01:08:10] "GET /api/results/run-7e545c5f3b8c600e0010e0f1f0f3 HTTP/1.1" 200 -
+127.0.0.1 - - [03/Dec/2026 01:08:11] "POST /api/results/run-7e545c5f3b8c600e0010e0f1f0f3/reproduce HTTP/1.1" 200 -
+127.0.0.1 - - [03/Dec/2026 01:08:23] "POST /api/results/run-7e545c5f3b8c600e0010e0f1f0f3/reproduce HTTP/1.1" 200 -
+127.0.0.1 - - [03/Dec/2026 01:08:23] "POST /api/results/run-71cff82dcafe3173496c302eafd1/reproduce HTTP/1.1" 200 -
+127.0.0.1 - - [03/Dec/2026 01:08:23] "POST /api/results/run-06d54306c44bbd58ae747945c930/reproduce HTTP/1.1" 200 -
+127.0.0.1 - - [03/Dec/2026 01:08:24] "POST /api/results/run-2a2c02418adf63af354ac6eb54e1/reproduce HTTP/1.1" 200 -
+127.0.0.1 - - [03/Dec/2026 01:08:24] "GET /api/library HTTP/1.1" 200 -
+127.0.0.1 - - [03/Dec/2026 01:10:23] "GET /api/results/run-7e545c5f3b8c600e0010e0f1f0f3/evidence.zip HTTP/1.1" 200 -
+127.0.0.1 - - [03/Dec/2026 01:10:23] "GET /api/results/run-71cff82dcafe3173496c302eafd1/evidence.zip HTTP/1.1" 200 -
+127.0.0.1 - - [03/Dec/2026 01:10:23] "GET /api/results/run-06d54306c44bbd58ae747945c930/evidence.zip HTTP/1.1" 200 -
+127.0.0.1 - - [03/Dec/2026 01:10:23] "GET /api/results/run-2a2c02418adf63af354ac6eb54e1/evidence.zip HTTP/1.1" 200 -
+127.0.0.1 - - [03/Dec/2026 01:10:23] "GET /api/results/run-7e545c5f3b8c600e0010e0f1f0f3/values.zip HTTP/1.1" 200 -
+127.0.0.1 - - [03/Dec/2026 01:10:23] "GET /api/results/run-71cff82dcafe3173496c302eafd1/values.zip HTTP/1.1" 200 -
+127.0.0.1 - - [03/Dec/2026 01:10:23] "GET /api/results/run-06d54306c44bbd58ae747945c930/values.zip HTTP/1.1" 200 -
+127.0.0.1 - - [03/Dec/2026 01:10:23] "GET /api/results/run-2a2c02418adf63af354ac6eb54e1/values.zip HTTP/1.1" 200 -
+127.0.0.1 - - [03/Dec/2026 01:15:03] "GET /api/library HTTP/1.1" 200 -

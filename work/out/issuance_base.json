@@ -1,0 +1,775 @@
+{
+ "work_card": {
+  "specimen": "mn-inert-alloy",
+  "coordinates": "native zero-based row and column, upper endpoint excluded",
+  "regions": [
+   {
+    "name": "left",
+    "rows": [
+     5,
+     12
+    ],
+    "columns": [
+     4,
+     11
+    ]
+   },
+   {
+    "name": "right",
+    "rows": [
+     6,
+     13
+    ],
+    "columns": [
+     17,
+     24
+    ]
+   }
+  ],
+  "source_model": {
+   "law": "after the detector and incident dose corrections, total native Mn line family D + q * F, with D specimen and F holder. Both are nonnegative and fixed at the same physical site for the two opening observations",
+   "monitor_source": "observation.json fixture_monitor, paired by the visit key",
+   "q": "holder_monitor / incident_monitor",
+   "opening_observations": [
+    "measure-11.zip",
+    "measure-12.zip"
+   ],
+   "line_families": "keep the full calibrated characteristic families and ordinary separate escape, continuum and pile-up terms. Estimate the regional median over qualified original sites"
+  },
+  "energy_gate": {
+   "low_end_min_kev": 5.65,
+   "low_end_max_kev": 6.55,
+   "step_kev": 0.025,
+   "width_kev": 0.14,
+   "gate_bins": "use original bins whose independently calibrated centre is at or above the low end and strictly below the high end; use complete common original support for each area",
+   "minimum_direct_mn_counts_per_pc": 12.0,
+   "maximum_other_characteristic_fraction": 0.12,
+   "minimum_supported_sites": 20,
+   "issuance_conditions": "quiet holder monitor, q from the independently acquired read-b visit (measure-12.zip for the opening originals)",
+   "gate_source": "observation.json physical_gate",
+   "assembled_options": [
+    "gate-21.zip",
+    "gate-61.zip"
+   ]
+  },
+  "depth_receipt": {
+   "fixture_requirement": "both visits must show a fully isolated holder in their actual monitor",
+   "incident_energies_kev": {
+    "low": 9.0,
+    "high": 12.0
+   },
+   "relative_report": "at each supported paired site, divide that visit's Mn family events by its incident charge and its separately recorded Mn standard events per incident charge. Compute low over high at the paired site and take the median of the paired-site ratios",
+   "maximum_low_over_high_for_an_embedded_constituent": 0.45,
+   "gate-21.zip": [
+    "depth-21.zip",
+    "depth-22.zip",
+    "depth-23.zip"
+   ],
+   "gate-61.zip": [
+    "depth-61.zip",
+    "depth-62.zip",
+    "depth-63.zip"
+   ]
+  }
+ },
+ "archives": {
+  "measure-11": {
+   "source_zip": "measure-11.zip",
+   "source_sha256": "ab7f62048ea35ab1e72995288373a8511ad8ac3f65d63a8a55df73f1b881ec3e",
+   "capture_id": "cap-6c6b027749b29abaa12126ab52f0",
+   "visits": [
+    {
+     "visit": "read-a",
+     "beam_kev": 12.0,
+     "intercept_kev": 0.17966803334109033,
+     "gain_kev_per_bin": 0.025501458947513534,
+     "fwhm_at_5p9_kev": 0.13054923523386838,
+     "fit_rms_kev": 0.00011761925690590574,
+     "held_witness_error_kev": 0.0004976356122208259,
+     "held_witness_pass": true,
+     "energy_first_bin_kev": 0.17966803334109033,
+     "energy_last_bin_kev": 8.314633437597909
+    }
+   ],
+   "physical_gate": null,
+   "fixture_monitor": [
+    {
+     "holder_monitor": 7800,
+     "incident_monitor": 10000,
+     "source": "same-visit certified fixture monitor relative to incident charge",
+     "visit": "read-a"
+    }
+   ],
+   "beam_kev": [
+    12.0
+   ]
+  },
+  "measure-12": {
+   "source_zip": "measure-12.zip",
+   "source_sha256": "2730914a2b0041ac488197b46d87fce02869db19b0d4fd85819aa445e6f45344",
+   "capture_id": "cap-e1c0a4158e5477651574f0ea5711",
+   "visits": [
+    {
+     "visit": "read-a",
+     "beam_kev": 12.0,
+     "intercept_kev": 0.18022852535016332,
+     "gain_kev_per_bin": 0.025498625580017056,
+     "fwhm_at_5p9_kev": 0.13005600180050522,
+     "fit_rms_kev": 0.00028627544350617895,
+     "held_witness_error_kev": 0.0003851309667970426,
+     "held_witness_pass": true,
+     "energy_first_bin_kev": 0.18022852535016332,
+     "energy_last_bin_kev": 8.314290085375603
+    }
+   ],
+   "physical_gate": null,
+   "fixture_monitor": [
+    {
+     "holder_monitor": 2200,
+     "incident_monitor": 10000,
+     "source": "same-visit certified fixture monitor relative to incident charge",
+     "visit": "read-a"
+    }
+   ],
+   "beam_kev": [
+    12.0
+   ]
+  },
+  "gate-21": {
+   "source_zip": "gate-21.zip",
+   "source_sha256": "2c61253019229f57fbf421c7e833c8a3286e5563bf79c8b1fcb7962c6814e422",
+   "capture_id": "cap-d8dd1bf35cd6227a6ea71f7b8622",
+   "visits": [
+    {
+     "visit": "read-a",
+     "beam_kev": 12.0,
+     "intercept_kev": 0.1799021477323232,
+     "gain_kev_per_bin": 0.025502226104653417,
+     "fwhm_at_5p9_kev": 0.130170841720681,
+     "fit_rms_kev": 0.00024437484659766334,
+     "held_witness_error_kev": 0.0003641783689651845,
+     "held_witness_pass": true,
+     "energy_first_bin_kev": 0.1799021477323232,
+     "energy_last_bin_kev": 8.315112275116762
+    },
+    {
+     "visit": "read-b",
+     "beam_kev": 12.0,
+     "intercept_kev": 0.19803187310721837,
+     "gain_kev_per_bin": 0.025576548976240968,
+     "fwhm_at_5p9_kev": 0.12997152150571992,
+     "fit_rms_kev": 0.00019507105404003734,
+     "held_witness_error_kev": 0.0001758715455082438,
+     "held_witness_pass": true,
+     "energy_first_bin_kev": 0.19803187310721837,
+     "energy_last_bin_kev": 8.356950996528088
+    }
+   ],
+   "physical_gate": {
+    "lower_kev": 6.425,
+    "source": "actual common acquisition gate readback",
+    "width_kev": 0.14
+   },
+   "fixture_monitor": [
+    {
+     "holder_monitor": 7800,
+     "incident_monitor": 10000,
+     "source": "same-visit certified fixture monitor relative to incident charge",
+     "visit": "read-a"
+    },
+    {
+     "holder_monitor": 2200,
+     "incident_monitor": 10000,
+     "source": "same-visit certified fixture monitor relative to incident charge",
+     "visit": "read-b"
+    }
+   ],
+   "beam_kev": [
+    12.0,
+    12.0
+   ]
+  },
+  "gate-61": {
+   "source_zip": "gate-61.zip",
+   "source_sha256": "b57f363172e2af618597ab86578e64f20a2aba725944637c0567e3ef3a724c8d",
+   "capture_id": "cap-dc7af27975fb77715723ddec469a",
+   "visits": [
+    {
+     "visit": "read-a",
+     "beam_kev": 12.0,
+     "intercept_kev": 0.17964863257013947,
+     "gain_kev_per_bin": 0.0255026254821767,
+     "fwhm_at_5p9_kev": 0.1305957932122662,
+     "fit_rms_kev": 0.00026360772399930903,
+     "held_witness_error_kev": 0.00039719499185153495,
+     "held_witness_pass": true,
+     "energy_first_bin_kev": 0.17964863257013947,
+     "energy_last_bin_kev": 8.314986161384505
+    },
+    {
+     "visit": "read-b",
+     "beam_kev": 12.0,
+     "intercept_kev": 0.19763966171227212,
+     "gain_kev_per_bin": 0.025578521683906532,
+     "fwhm_at_5p9_kev": 0.1304119735964442,
+     "fit_rms_kev": 0.00014878942384103424,
+     "held_witness_error_kev": 1.0242924598280467e-05,
+     "held_witness_pass": true,
+     "energy_first_bin_kev": 0.19763966171227212,
+     "energy_last_bin_kev": 8.357188078878455
+    }
+   ],
+   "physical_gate": {
+    "lower_kev": 5.825,
+    "source": "actual common acquisition gate readback",
+    "width_kev": 0.14
+   },
+   "fixture_monitor": [
+    {
+     "holder_monitor": 7800,
+     "incident_monitor": 10000,
+     "source": "same-visit certified fixture monitor relative to incident charge",
+     "visit": "read-a"
+    },
+    {
+     "holder_monitor": 2200,
+     "incident_monitor": 10000,
+     "source": "same-visit certified fixture monitor relative to incident charge",
+     "visit": "read-b"
+    }
+   ],
+   "beam_kev": [
+    12.0,
+    12.0
+   ]
+  },
+  "depth-21": {
+   "source_zip": "depth-21.zip",
+   "source_sha256": "0cc3ffb4f1641c1c5ea60c38eaf5c9522b861c6505fb25621a503837a2eb37b0",
+   "capture_id": "cap-fec4af8a86acfcd4d4d723ddc6bc",
+   "visits": [
+    {
+     "visit": "read-a",
+     "beam_kev": 12.0,
+     "intercept_kev": 0.17988601501007712,
+     "gain_kev_per_bin": 0.02550034669549401,
+     "fwhm_at_5p9_kev": 0.13062348391588288,
+     "fit_rms_kev": 0.00026452569384339365,
+     "held_witness_error_kev": 5.103694670172132e-05,
+     "held_witness_pass": true,
+     "energy_first_bin_kev": 0.17988601501007712,
+     "energy_last_bin_kev": 8.314496610872666
+    },
+    {
+     "visit": "read-b",
+     "beam_kev": 9.0,
+     "intercept_kev": 0.19829433866384075,
+     "gain_kev_per_bin": 0.02557362756653451,
+     "fwhm_at_5p9_kev": 0.13081389072768723,
+     "fit_rms_kev": 0.00022040841135016566,
+     "held_witness_error_kev": 0.0004497751048102572,
+     "held_witness_pass": true,
+     "energy_first_bin_kev": 0.19829433866384075,
+     "energy_last_bin_kev": 8.35628153238835
+    }
+   ],
+   "physical_gate": {
+    "lower_kev": 6.425,
+    "source": "actual common acquisition gate readback",
+    "width_kev": 0.14
+   },
+   "fixture_monitor": [
+    {
+     "holder_monitor": 0,
+     "incident_monitor": 10000,
+     "source": "same-visit certified fixture monitor relative to incident charge",
+     "visit": "read-a"
+    },
+    {
+     "holder_monitor": 0,
+     "incident_monitor": 10000,
+     "source": "same-visit certified fixture monitor relative to incident charge",
+     "visit": "read-b"
+    }
+   ],
+   "beam_kev": [
+    12.0,
+    9.0
+   ]
+  },
+  "depth-22": {
+   "source_zip": "depth-22.zip",
+   "source_sha256": "4a037cadacf76094dbe0b233281a94075edb8c2586823ad0d09fd9ca24117331",
+   "capture_id": "cap-d00557a3764e78fbeab264de2799",
+   "visits": [
+    {
+     "visit": "read-a",
+     "beam_kev": 12.0,
+     "intercept_kev": 0.17988601501007712,
+     "gain_kev_per_bin": 0.02550034669549401,
+     "fwhm_at_5p9_kev": 0.13062348391588288,
+     "fit_rms_kev": 0.00026452569384339365,
+     "held_witness_error_kev": 5.103694670172132e-05,
+     "held_witness_pass": true,
+     "energy_first_bin_kev": 0.17988601501007712,
+     "energy_last_bin_kev": 8.314496610872666
+    },
+    {
+     "visit": "read-b",
+     "beam_kev": 9.0,
+     "intercept_kev": 0.19802717795007782,
+     "gain_kev_per_bin": 0.02557649260882087,
+     "fwhm_at_5p9_kev": 0.1303657457555004,
+     "fit_rms_kev": 4.5166594254891376e-05,
+     "held_witness_error_kev": 7.129568567521005e-06,
+     "held_witness_pass": true,
+     "energy_first_bin_kev": 0.19802717795007782,
+     "energy_last_bin_kev": 8.356928320163936
+    }
+   ],
+   "physical_gate": {
+    "lower_kev": 6.425,
+    "source": "actual common acquisition gate readback",
+    "width_kev": 0.14
+   },
+   "fixture_monitor": [
+    {
+     "holder_monitor": 0,
+     "incident_monitor": 10000,
+     "source": "same-visit certified fixture monitor relative to incident charge",
+     "visit": "read-a"
+    },
+    {
+     "holder_monitor": 0,
+     "incident_monitor": 10000,
+     "source": "same-visit certified fixture monitor relative to incident charge",
+     "visit": "read-b"
+    }
+   ],
+   "beam_kev": [
+    12.0,
+    9.0
+   ]
+  },
+  "depth-23": {
+   "source_zip": "depth-23.zip",
+   "source_sha256": "728d8ad9dbdb91d330c8e382c6d265feb96b75b3fcccc12d69348e987fa5e29d",
+   "capture_id": "cap-624c555077f2cc5c956db4083d77",
+   "visits": [
+    {
+     "visit": "read-a",
+     "beam_kev": 12.0,
+     "intercept_kev": 0.17988601501007712,
+     "gain_kev_per_bin": 0.02550034669549401,
+     "fwhm_at_5p9_kev": 0.13062348391588288,
+     "fit_rms_kev": 0.00026452569384339365,
+     "held_witness_error_kev": 5.103694670172132e-05,
+     "held_witness_pass": true,
+     "energy_first_bin_kev": 0.17988601501007712,
+     "energy_last_bin_kev": 8.314496610872666
+    },
+    {
+     "visit": "read-b",
+     "beam_kev": 9.0,
+     "intercept_kev": 0.19829433866384075,
+     "gain_kev_per_bin": 0.02557362756653451,
+     "fwhm_at_5p9_kev": 0.13081389072768723,
+     "fit_rms_kev": 0.00022040841135016566,
+     "held_witness_error_kev": 0.0004497751048102572,
+     "held_witness_pass": true,
+     "energy_first_bin_kev": 0.19829433866384075,
+     "energy_last_bin_kev": 8.35628153238835
+    }
+   ],
+   "physical_gate": {
+    "lower_kev": 6.425,
+    "source": "actual common acquisition gate readback",
+    "width_kev": 0.14
+   },
+   "fixture_monitor": [
+    {
+     "holder_monitor": 0,
+     "incident_monitor": 10000,
+     "source": "same-visit certified fixture monitor relative to incident charge",
+     "visit": "read-a"
+    },
+    {
+     "holder_monitor": 0,
+     "incident_monitor": 10000,
+     "source": "same-visit certified fixture monitor relative to incident charge",
+     "visit": "read-b"
+    }
+   ],
+   "beam_kev": [
+    12.0,
+    9.0
+   ]
+  },
+  "depth-61": {
+   "source_zip": "depth-61.zip",
+   "source_sha256": "403c4ca2c0be286c9f8c225b870c70a9a2e32699ded7319d029e4ef7d9dc72aa",
+   "capture_id": "cap-43cc7e82fc134bd3e3a5d46c0b95",
+   "visits": [
+    {
+     "visit": "read-a",
+     "beam_kev": 12.0,
+     "intercept_kev": 0.17984769430441153,
+     "gain_kev_per_bin": 0.025500596828801052,
+     "fwhm_at_5p9_kev": 0.13043479981378148,
+     "fit_rms_kev": 9.371446322553012e-05,
+     "held_witness_error_kev": 0.00020500789553334897,
+     "held_witness_pass": true,
+     "energy_first_bin_kev": 0.17984769430441153,
+     "energy_last_bin_kev": 8.314538082691948
+    },
+    {
+     "visit": "read-b",
+     "beam_kev": 9.0,
+     "intercept_kev": 0.19806552612338127,
+     "gain_kev_per_bin": 0.025576458388133303,
+     "fwhm_at_5p9_kev": 0.1306648331484171,
+     "fit_rms_kev": 0.0002206271156045799,
+     "held_witness_error_kev": 0.0008077760331515194,
+     "held_witness_pass": true,
+     "energy_first_bin_kev": 0.19806552612338127,
+     "energy_last_bin_kev": 8.356955751937905
+    }
+   ],
+   "physical_gate": {
+    "lower_kev": 5.825,
+    "source": "actual common acquisition gate readback",
+    "width_kev": 0.14
+   },
+   "fixture_monitor": [
+    {
+     "holder_monitor": 0,
+     "incident_monitor": 10000,
+     "source": "same-visit certified fixture monitor relative to incident charge",
+     "visit": "read-a"
+    },
+    {
+     "holder_monitor": 0,
+     "incident_monitor": 10000,
+     "source": "same-visit certified fixture monitor relative to incident charge",
+     "visit": "read-b"
+    }
+   ],
+   "beam_kev": [
+    12.0,
+    9.0
+   ]
+  },
+  "depth-62": {
+   "source_zip": "depth-62.zip",
+   "source_sha256": "02d9c6545f276e84d464463efaaed7a460439af45d7a6a38dbdcc98310cd9411",
+   "capture_id": "cap-9d64c630d1d8f2a6b9ed73102a57",
+   "visits": [
+    {
+     "visit": "read-a",
+     "beam_kev": 12.0,
+     "intercept_kev": 0.17984769430441153,
+     "gain_kev_per_bin": 0.025500596828801052,
+     "fwhm_at_5p9_kev": 0.13043479981378148,
+     "fit_rms_kev": 9.371446322553012e-05,
+     "held_witness_error_kev": 0.00020500789553334897,
+     "held_witness_pass": true,
+     "energy_first_bin_kev": 0.17984769430441153,
+     "energy_last_bin_kev": 8.314538082691948
+    },
+    {
+     "visit": "read-b",
+     "beam_kev": 9.0,
+     "intercept_kev": 0.1980604700668145,
+     "gain_kev_per_bin": 0.02557688743800121,
+     "fwhm_at_5p9_kev": 0.13043947767640607,
+     "fit_rms_kev": 0.0003331176868863702,
+     "held_witness_error_kev": 0.0006923512693886025,
+     "held_witness_pass": true,
+     "energy_first_bin_kev": 0.1980604700668145,
+     "energy_last_bin_kev": 8.3570875627892
+    }
+   ],
+   "physical_gate": {
+    "lower_kev": 5.825,
+    "source": "actual common acquisition gate readback",
+    "width_kev": 0.14
+   },
+   "fixture_monitor": [
+    {
+     "holder_monitor": 0,
+     "incident_monitor": 10000,
+     "source": "same-visit certified fixture monitor relative to incident charge",
+     "visit": "read-a"
+    },
+    {
+     "holder_monitor": 0,
+     "incident_monitor": 10000,
+     "source": "same-visit certified fixture monitor relative to incident charge",
+     "visit": "read-b"
+    }
+   ],
+   "beam_kev": [
+    12.0,
+    9.0
+   ]
+  },
+  "depth-63": {
+   "source_zip": "depth-63.zip",
+   "source_sha256": "9bd0984626541280cd135672035ad8c5cac4c98674fe3b893852bce015928f39",
+   "capture_id": "cap-0e411505917d3e5a35116dbfc10e",
+   "visits": [
+    {
+     "visit": "read-a",
+     "beam_kev": 12.0,
+     "intercept_kev": 0.17984769430441153,
+     "gain_kev_per_bin": 0.025500596828801052,
+     "fwhm_at_5p9_kev": 0.13043479981378148,
+     "fit_rms_kev": 9.371446322553012e-05,
+     "held_witness_error_kev": 0.00020500789553334897,
+     "held_witness_pass": true,
+     "energy_first_bin_kev": 0.17984769430441153,
+     "energy_last_bin_kev": 8.314538082691948
+    },
+    {
+     "visit": "read-b",
+     "beam_kev": 9.0,
+     "intercept_kev": 0.19806552612338127,
+     "gain_kev_per_bin": 0.025576458388133303,
+     "fwhm_at_5p9_kev": 0.1306648331484171,
+     "fit_rms_kev": 0.0002206271156045799,
+     "held_witness_error_kev": 0.0008077760331515194,
+     "held_witness_pass": true,
+     "energy_first_bin_kev": 0.19806552612338127,
+     "energy_last_bin_kev": 8.356955751937905
+    }
+   ],
+   "physical_gate": {
+    "lower_kev": 5.825,
+    "source": "actual common acquisition gate readback",
+    "width_kev": 0.14
+   },
+   "fixture_monitor": [
+    {
+     "holder_monitor": 0,
+     "incident_monitor": 10000,
+     "source": "same-visit certified fixture monitor relative to incident charge",
+     "visit": "read-a"
+    },
+    {
+     "holder_monitor": 0,
+     "incident_monitor": 10000,
+     "source": "same-visit certified fixture monitor relative to incident charge",
+     "visit": "read-b"
+    }
+   ],
+   "beam_kev": [
+    12.0,
+    9.0
+   ]
+  }
+ },
+ "gate_bin_mapping": {
+  "measure-11": [
+   {
+    "visit": "read-a",
+    "gate_kev": [
+     null,
+     null
+    ],
+    "original_bins": null,
+    "bin_centres_kev": null
+   }
+  ],
+  "measure-12": [
+   {
+    "visit": "read-a",
+    "gate_kev": [
+     null,
+     null
+    ],
+    "original_bins": null,
+    "bin_centres_kev": null
+   }
+  ],
+  "gate-21": [
+   {
+    "visit": "read-a",
+    "gate_kev": [
+     6.425,
+     6.5649999999999995
+    ],
+    "original_bins": [
+     245,
+     246,
+     247,
+     248,
+     249,
+     250
+    ],
+    "bin_centres_kev": [
+     6.427947543372411,
+     6.453449769477064,
+     6.478951995581718,
+     6.5044542216863706,
+     6.529956447791024,
+     6.555458673895678
+    ]
+   },
+   {
+    "visit": "read-b",
+    "gate_kev": [
+     6.425,
+     6.5649999999999995
+    ],
+    "original_bins": [
+     244,
+     245,
+     246,
+     247,
+     248
+    ],
+    "bin_centres_kev": [
+     6.438709823310015,
+     6.464286372286255,
+     6.489862921262496,
+     6.5154394702387375,
+     6.541016019214979
+    ]
+   }
+  ],
+  "gate-61": [
+   {
+    "visit": "read-a",
+    "gate_kev": [
+     5.825,
+     5.965
+    ],
+    "original_bins": [
+     222,
+     223,
+     224,
+     225,
+     226
+    ],
+    "bin_centres_kev": [
+     5.841231489613366,
+     5.866734115095544,
+     5.8922367405777205,
+     5.917739366059897,
+     5.943241991542074
+    ]
+   },
+   {
+    "visit": "read-b",
+    "gate_kev": [
+     5.825,
+     5.965
+    ],
+    "original_bins": [
+     221,
+     222,
+     223,
+     224,
+     225
+    ],
+    "bin_centres_kev": [
+     5.850492953855616,
+     5.876071475539522,
+     5.901649997223429,
+     5.927228518907335,
+     5.952807040591242
+    ]
+   }
+  ],
+  "depth-21": [
+   {
+    "visit": "read-a",
+    "gate_kev": [
+     6.425,
+     6.5649999999999995
+    ],
+    "original_bins": [
+     245,
+     246,
+     247,
+     248,
+     249,
+     250
+    ],
+    "bin_centres_kev": [
+     6.427470955406109,
+     6.452971302101604,
+     6.478471648797098,
+     6.503971995492591,
+     6.529472342188086,
+     6.55497268888358
+    ]
+   },
+   {
+    "visit": "read-b",
+    "gate_kev": [
+     6.425,
+     6.5649999999999995
+    ],
+    "original_bins": [
+     244,
+     245,
+     246,
+     247,
+     248
+    ],
+    "bin_centres_kev": [
+     6.438259464898261,
+     6.463833092464795,
+     6.4894067200313295,
+     6.514980347597865,
+     6.540553975164399
+    ]
+   }
+  ],
+  "depth-61": [
+   {
+    "visit": "read-a",
+    "gate_kev": [
+     5.825,
+     5.965
+    ],
+    "original_bins": [
+     222,
+     223,
+     224,
+     225,
+     226
+    ],
+    "bin_centres_kev": [
+     5.840980190298246,
+     5.866480787127046,
+     5.891981383955848,
+     5.917481980784649,
+     5.942982577613449
+    ]
+   },
+   {
+    "visit": "read-b",
+    "gate_kev": [
+     5.825,
+     5.965
+    ],
+    "original_bins": [
+     221,
+     222,
+     223,
+     224,
+     225
+    ],
+    "bin_centres_kev": [
+     5.850462829900841,
+     5.8760392882889745,
+     5.901615746677107,
+     5.927192205065241,
+     5.952768663453374
+    ]
+   }
+  ]
+ }
+}
