@@ -9,9 +9,10 @@ import re
 from flask import Flask,Response,jsonify,request,send_file,send_from_directory
 from werkzeug.exceptions import BadRequest,RequestEntityTooLarge
 
-from . import display, exchange, inspection, operations, reporting, source_support, teaching
+from . import display, exchange, inspection, operations, readout, reporting, source_support, teaching
 from .native import (InputError, MAX_ZIP, compact_json, float_value,
                      int_value, key_value, npy_bytes, object_value, parse_capture, points)
+from .readout_store import OrderArchive
 from .storage import Library, LibraryError, MissingRecord
 
 STATIC = Path(__file__).resolve().parent.parent/"static"
@@ -309,6 +310,64 @@ def create_app(folder=None):
         bundle = exchange.inspect_evidence(_upload(exchange.MAX_EXCHANGE))
         meta,exists = library.restore(bundle)
         return jsonify(result=meta,already_present=exists,replay=bundle.replay,library=library.catalog())
+
+    def _orders():
+        return OrderArchive(library.path.parent)
+
+    def _package_file(field):
+        raw = request.files.get(field)
+        if raw is None or not raw.filename:
+            raise InputError("Choose the outer calibration or return package ZIP.")
+        return raw.stream.read(MAX_ZIP)
+
+    @app.get("/api/readout/configurations")
+    def readout_configurations():
+        return jsonify({"window": {"first_cell": readout.WINDOW_FIRST, "last_cell": readout.WINDOW_LAST,
+                                   "cells": readout.WINDOW_CELLS, "bits": readout.WINDOW_BITS},
+                        "allowed_grouping": list(readout.ALLOWED_GROUPING),
+                        "allowed_bits": list(readout.ALLOWED_BITS),
+                        "configurations": readout.legal_configurations()})
+
+    @app.post("/api/readout/preview-first-order")
+    def readout_first_order_preview():
+        first = _package_file("fine_package")
+        second = _package_file("dense_package")
+        label = request.form.get("label", "Readout adoption order")
+        order = readout.build_first_order([(first, "fine calibration package"),
+                                           (second, "dense calibration package")])
+        return jsonify(order=order, suggested_label=label)
+
+    @app.post("/api/readout/orders")
+    def readout_order_create():
+        first = _package_file("fine_package")
+        second = _package_file("dense_package")
+        label = request.form.get("label", "Readout adoption order")
+        order = readout.build_first_order([(first, "fine calibration package"),
+                                           (second, "dense calibration package")])
+        document = _orders().create(order, label)
+        return jsonify(order=document), 201
+
+    @app.get("/api/readout/orders")
+    def readout_order_list():
+        return jsonify(orders=_orders().list_orders())
+
+    @app.get("/api/readout/orders/<identity>")
+    def readout_order_get(identity):
+        return jsonify(order=_orders().get(identity))
+
+    @app.post("/api/readout/orders/<identity>/returns")
+    def readout_order_return(identity):
+        payload = _package_file("return_package")
+        filename = request.files.get("return_package").filename
+        verdict = readout.build_return_verdict(payload, filename)
+        document = _orders().add_return(identity, verdict, filename)
+        return jsonify(order=document, verdict=verdict), 201
+
+    @app.post("/api/readout/inspect-return")
+    def readout_inspect_return():
+        payload = _package_file("return_package")
+        filename = request.files.get("return_package").filename
+        return jsonify(verdict=readout.build_return_verdict(payload, filename))
 
     return app
 

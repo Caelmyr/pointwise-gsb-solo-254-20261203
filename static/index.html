@@ -53,6 +53,37 @@
       </section>
     </div>
     <div id="status" role="status" aria-live="polite"></div>
+    <section id="readout-panel" class="detail-panel readout-panel">
+      <div class="readout-head">
+        <h2>Readout strip adoption · cells 200–263 · 512-bit window</h2>
+        <button id="readout-refresh" type="button">Reload archived orders</button>
+      </div>
+      <p class="hint">Uniform grouping of 1, 2 or 4 adjacent zero-based cells, one 8–12 bit word per address, wrap-to-zero at full scale. Decode the two calibration packages first, then adjudicate each independently photographed return with its own raw window code, photo and mask.</p>
+      <div class="readout-grid">
+        <form id="first-order-form" class="readout-card">
+          <h3>1 · First adoption order (two calibration packages)</h3>
+          <label>Fine calibration outer ZIP <input id="fine-package" type="file" accept=".zip" required></label>
+          <label>Dense calibration outer ZIP <input id="dense-package" type="file" accept=".zip" required></label>
+          <label>Order name <input id="order-name" maxlength="95" value="Readout adoption order · window 200-263"></label>
+          <div class="readout-actions">
+            <button id="preview-order" type="button">Preview decision</button>
+            <button id="create-order" class="primary" type="button">Save adoption order</button>
+          </div>
+          <div id="first-order-result" class="readout-result"></div>
+        </form>
+        <form id="return-form" class="readout-card">
+          <h3>2 · Independent return adjudication</h3>
+          <label>Open order <select id="order-select"></select></label>
+          <label>Return outer ZIP (raw-low + photo + mask + acquisition.json) <input id="return-package" type="file" accept=".zip"></label>
+          <div class="readout-actions">
+            <button id="inspect-return" type="button">Inspect return only</button>
+            <button id="attach-return" class="primary" type="button">Adjudicate and attach</button>
+          </div>
+          <div id="return-result" class="readout-result"></div>
+        </form>
+      </div>
+      <div id="order-archive" class="readout-archive"></div>
+    </section>
     <section id="result-detail" class="detail-panel" hidden>
       <h2>Measured evidence</h2><div id="key-facts"></div>
       <details><summary>Complete measurement receipt</summary><pre id="complete-facts"></pre></details>

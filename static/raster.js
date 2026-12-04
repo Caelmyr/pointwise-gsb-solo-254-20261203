@@ -365,6 +365,190 @@ action("restore-exchange", async () => {
 });
 refresh().catch((error) => status(error.message, true));
 
+/* Readout-strip adoption workbench: calibration layouts, saved orders and independent returns. */
+const readoutState = {orders: [], selected: null, detail: null};
+
+function formData(formId, fields) {
+  const data = new FormData();
+  for (const [field, inputId] of Object.entries(fields)) {
+    const input = get(inputId);
+    if (input.files && input.files.length) data.append(field, input.files[0], input.files[0].name);
+    else if (!input.files) data.append(field, input.value);
+  }
+  return data;
+}
+async function postForm(url, data) {
+  const response = await fetch(url, {method: "POST", body: data});
+  const body = await response.json();
+  if (!response.ok) throw new Error(body.error || "The readout request failed.");
+  return body;
+}
+function verdictPill(value) {
+  return '<span class="pill ' + value + '">' + value.toUpperCase() + "</span>";
+}
+function renderOrderSelect() {
+  const select = get("order-select");
+  select.replaceChildren(...readoutState.orders.map((order) =>
+    new Option(order.label + " (" + order.id.slice(0, 10) + "…)", order.id)));
+  if (readoutState.selected && readoutState.orders.some((o) => o.id === readoutState.selected)) {
+    select.value = readoutState.selected;
+  }
+  readoutState.selected = select.value || null;
+}
+function renderArchive() {
+  const box = get("order-archive");
+  box.replaceChildren(...readoutState.orders.map((order) => {
+    const wrap = document.createElement("div");
+    wrap.className = "order-wrap";
+    const tile = document.createElement("button");
+    tile.type = "button";
+    tile.className = "order-tile";
+    tile.setAttribute("aria-current", order.id === readoutState.selected ? "true" : "false");
+    const counts = {accept: 0, reject: 0, pending: 0};
+    const detail = readoutState.detail && readoutState.detail.id === order.id ? readoutState.detail : null;
+    if (detail) for (const ret of detail.returns) counts[ret.verdict] = (counts[ret.verdict] || 0) + 1;
+    tile.innerHTML = '<div class="order-title"></div><div class="order-meta"></div><div class="order-summary"></div>';
+    tile.querySelector(".order-title").textContent = order.label;
+    tile.querySelector(".order-meta").textContent = order.id + " · created " + order.created_at +
+      " · " + (order.adopted ? order.adopted.mode + " " + order.adopted.grouping + " cell/addr × " +
+      order.adopted.bits + " bit" : "layout pending") + " · " + order.return_count + " return(s)";
+    tile.querySelector(".order-summary").innerHTML =
+      verdictPill("accept") + " " + (counts.accept || 0) +
+      verdictPill("reject") + " " + (counts.reject || 0) +
+      verdictPill("pending") + " " + (counts.pending || 0);
+    tile.addEventListener("click", () => openOrder(order.id));
+    wrap.append(tile);
+    if (detail) {
+      const host = document.createElement("div");
+      host.className = "order-detail";
+      host.dataset.order = order.id;
+      host.innerHTML = orderDetailHtml(detail);
+      wrap.append(host);
+    }
+    return wrap;
+  }));
+}
+async function loadOrders(selectFirst = false) {
+  readoutState.orders = (await api("/api/readout/orders")).orders;
+  if (selectFirst && readoutState.orders.length && !readoutState.selected) {
+    readoutState.selected = readoutState.orders[0].id;
+  }
+  renderOrderSelect();
+  renderArchive();
+  if (readoutState.selected) await openOrder(readoutState.selected);
+}
+async function openOrder(id) {
+  readoutState.selected = id;
+  readoutState.detail = (await api("/api/readout/orders/" + encodeURIComponent(id))).order;
+  get("order-select").value = id;
+  renderArchive();
+}
+function gateRowsHtml(review) {
+  if (!review.gate_rows) return "";
+  const rows = review.gate_rows.map((gate) => {
+    const state = gate.available ? (gate.exact_integer_wrap ? "exact wrap" : "inconsistent") : "masked / missing";
+    const eq = gate.wrap_equation || "—";
+    return "<tr><td>" + gate.name + "</td><td>" + JSON.stringify(gate.addresses) + "</td><td>" +
+      (gate.optical_events ?? "—") + "</td><td>" + gate.low_word_sum + "</td><td>" + eq + "</td><td>" + state + "</td></tr>";
+  }).join("");
+  return "<table><tr><th>Gate</th><th>Addresses</th><th>Optical events</th><th>Low words</th><th>Wrap identity</th><th>State</th></tr>" + rows + "</table>";
+}
+function orderDetailHtml(order) {
+  const sig = order.signature_status;
+  const returns = order.returns.map((ret) => {
+    const review = ret.review;
+    const effects = (review.other_address_effects || []).map((e) =>
+      "addr " + e.address + " reads " + e.raw_read + " wraps " + JSON.stringify(e.possible_wrap_counts) +
+      (e.ambiguous ? " (ambiguous)" : e.proven_wrap ? " (proven wrap)" : "")).join("<br>");
+    return "<details><summary>" + verdictPill(ret.verdict) + " " + ret.package_label + " · target address " +
+      ret.target_address + "</summary><div class='kv'>" +
+      "<b>Watermark/header match</b><span>" + review.watermark_matches_header + "</span>" +
+      "<b>Raw / photo / mask sha256</b><span>" + ret.evidence_sha256.raw_zip.slice(0, 16) + "… / " +
+      ret.evidence_sha256.photo.slice(0, 16) + "… / " + ret.evidence_sha256.support_mask.slice(0, 16) + "…</span>" +
+      "<b>Strip-tail veto events</b><span>" + review.global_roll_budget.strip_tail_veto_events + "</span>" +
+      "<b>Global roll budget</b><span>" + review.global_roll_budget.roll_lost_events + " events = " +
+      review.global_roll_budget.whole_word_rolls + " whole " + review.modulus + "-word rolls</span>" +
+      "<b>Rationale</b><span>" + ret.rationale + "</span>" +
+      "<b>Other-address effects</b><span>" + (effects || "none") + "</span></div>" + gateRowsHtml(review) + "</details>";
+  }).join("");
+  return "<div class='kv'>" +
+    "<b>Adopted layout</b><span>" + order.adopted_configuration.mode + " · grouping " + order.adopted_configuration.grouping +
+    " · " + order.adopted_configuration.bits + " bits · window " + order.adopted_configuration.window_id + "</span>" +
+    "<b>Delivers</b><span>" + order.adopted_configuration.deliverable + "</span>" +
+    "<b>Missing from this layout</b><span>" + sig.adopted_layout_missing + "</span>" +
+    "<b>Double signature allowed</b><span>" + sig.dual_signature + " — " + sig.explanation + "</span></div>" +
+    (returns || "<p class='hint'>No returns adjudicated on this order yet.</p>");
+}
+function firstOrderHtml(order) {
+  const adopted = order.adopted_configuration;
+  const sig = order.signature_status;
+  const rows = order.calibration_reviews.map((r) =>
+    "<tr><td>" + r.mode + " (window " + r.window_id + ")</td><td>" + r.grouping + " cell × " + r.bits + " bit</td><td>" +
+    r.window_bits_used + "/" + r.window_bits_budget + "</td><td>" +
+    (r.fine_calibration.deliverable ? "✓" : "✗") + "</td><td>" + (r.strong_gate_audit.deliverable ? "✓" : "✗") +
+    "</td><td>" + r.strong_gate_audit.optical_physical_events + " vs modulus " + r.modulus + "</td></tr>").join("");
+  return "<div class='kv'><b>Adopted</b><span>" + adopted.mode + " " + adopted.grouping + "×" + adopted.bits +
+    " — " + adopted.deliverable + "</span><b>Double signature</b><span class='verdict-" +
+    (sig.dual_signature ? "accept" : "reject") + "'>" + sig.dual_signature + "</span></div>" +
+    "<table><tr><th>Package</th><th>Layout</th><th>Bits used</th><th>Fine 214/215</th><th>Strong gate whole</th><th>Strong events</th></tr>" +
+    rows + "</table><p class='hint'>" + sig.explanation + "</p>";
+}
+action("preview-order", async () => {
+  const body = await postForm("/api/readout/preview-first-order", formData("first-order-form",
+    {fine_package: "fine-package", dense_package: "dense-package", label: "order-name"}));
+  get("first-order-result").innerHTML = firstOrderHtml(body.order);
+  status("Calibration packages decoded; review the decision before saving.");
+});
+action("create-order", async () => {
+  const body = await postForm("/api/readout/orders", formData("first-order-form",
+    {fine_package: "fine-package", dense_package: "dense-package", label: "order-name"}));
+  get("first-order-result").innerHTML = firstOrderHtml({
+    adopted_configuration: body.order.adopted_configuration,
+    signature_status: body.order.signature_status,
+    calibration_reviews: body.order.calibration_reviews});
+  readoutState.selected = body.order.id;
+  readoutState.detail = body.order;
+  await refreshOrderList();
+  status("Adoption order saved and archived; it will reopen after the workbench restarts.");
+});
+async function refreshOrderList() {
+  readoutState.orders = (await api("/api/readout/orders")).orders;
+  renderOrderSelect();
+  renderArchive();
+}
+function returnHtml(verdict) {
+  const target = verdict.target_verdict;
+  return "<div class='kv'><b>Package</b><span>" + verdict.package_label + " (window " + verdict.window_id + ", " +
+    verdict.mode + ")</span><b>Watermark/header</b><span>" + verdict.watermark_matches_header + "</span>" +
+    "<b>Target address</b><span>" + verdict.target_address + " (strong-gate cell 228 mapped at grouping " +
+    verdict.grouping + ")</span><b>Verdict</b><span class='verdict-" + target.status + "'>" + target.status.toUpperCase() +
+    "</span><b>Rationale</b><span>" + target.rationale + "</span>" +
+    "<b>Veto (independent point)</b><span>" + verdict.global_roll_budget.strip_tail_veto_events +
+    " events; telemetry input " + verdict.evidence.telemetry.input_events + " / accepted " +
+    verdict.evidence.telemetry.accepted_events + "</span></div>" + gateRowsHtml(verdict) +
+    "<p class='hint'>Possible per-address rolls: " + JSON.stringify(verdict.per_address_solutions) + "</p>";
+}
+action("inspect-return", async () => {
+  const body = await postForm("/api/readout/inspect-return", formData("return-form", {return_package: "return-package"}));
+  get("return-result").innerHTML = returnHtml(body.verdict);
+  status("Return package decoded from its own raw window, independent photo and mask.");
+});
+action("attach-return", async () => {
+  if (!readoutState.selected) throw new Error("Save or open an adoption order before attaching a return.");
+  const data = formData("return-form", {return_package: "return-package"});
+  const body = await postForm("/api/readout/orders/" + encodeURIComponent(readoutState.selected) + "/returns", data);
+  get("return-result").innerHTML = returnHtml(body.verdict);
+  readoutState.detail = body.order;
+  await refreshOrderList();
+  status("Return verdict " + body.verdict.target_verdict.status.toUpperCase() + " attached to the order.");
+});
+action("order-select", async () => {
+  readoutState.selected = get("order-select").value;
+  await openOrder(readoutState.selected);
+}, "change");
+action("readout-refresh", async () => { await loadOrders(); status("Archived readout orders reloaded."); });
+loadOrders(true).catch((error) => status(error.message, true));
+
 function resultSpectrum() {
   const receipt=state.current?.result?.summary;
   const point=receipt?.native_site_spectrum || receipt?.energy_region_original_site;
